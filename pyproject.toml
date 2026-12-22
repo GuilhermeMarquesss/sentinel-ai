@@ -1,0 +1,36 @@
+[project]
+name = "sentinel-ai"
+version = "0.0.1"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+ "sentence-transformers>=5,<6",
+ "torch>=2.6,<3",
+ "fastapi>=0.115,<1",
+ "uvicorn>=0.34,<1",
+ "httpx>=0.28,<1",
+ "pydantic>=2.10,<3",
+ "langgraph>=1,<2",
+ "langgraph-checkpoint-postgres>=3,<4",
+ "psycopg[binary]>=3.2,<4",
+ "mcp>=1.20,<2",
+ "opentelemetry-sdk>=1.30,<2",
+]
+
+[dependency-groups]
+dev = [
+    "playwright>=1.50,<2",
+    "pytest>=8,<10",
+    "ruff>=0.11,<1",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu", marker = "sys_platform == 'linux' or sys_platform == 'win32'" }]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true

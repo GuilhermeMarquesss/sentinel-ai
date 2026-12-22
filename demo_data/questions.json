@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Who approves laptop purchases above USD 1500?",
+    "source": "hardware.md",
+    "quote": "Laptop purchases above USD 1500 require approval from the IT director."
+  },
+  {
+    "prompt": "What receipt is required for travel reimbursement?",
+    "source": "travel.md",
+    "quote": "Travel reimbursement requires an itemized hotel receipt within 30 days."
+  },
+  {
+    "prompt": "What certificate must new suppliers submit before onboarding?",
+    "source": "vendor.md",
+    "quote": "New suppliers must submit a tax certificate before onboarding."
+  }
+]

@@ -1,0 +1,51 @@
+x-runtime: &runtime
+  build: .
+  image: ${SENTINEL_IMAGE:-sentinel-ai:local}
+  volumes:
+    - ${MINILM_CACHE:-./.models/models--sentence-transformers--all-MiniLM-L6-v2}:/models/models--sentence-transformers--all-MiniLM-L6-v2:ro
+  environment: &env
+    EMBEDDING_CACHE: /models
+    DATABASE_URL: postgresql://sentinel:${POSTGRES_PASSWORD:?Set a hex password in .env}@db/sentinel
+  depends_on:
+    migrate:
+      condition: service_completed_successfully
+
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: sentinel
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U sentinel -d sentinel"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+  migrate:
+    <<: *runtime
+    command: python -m app.db.store
+    depends_on:
+      db:
+        condition: service_healthy
+  api:
+    <<: *runtime
+    environment:
+      <<: *env
+      APPROVER_TOKEN: ${APPROVER_TOKEN:-}
+      APPROVER_ID: ${APPROVER_ID:-}
+      BUYER_TOKEN: ${BUYER_TOKEN:-}
+    command: uvicorn app.api.main:app --host 0.0.0.0 --port 8000 --no-access-log
+    ports: ["127.0.0.1:8000:8000"]
+  worker:
+    <<: *runtime
+    command: python -m app.workers.main
+    restart: on-failure
+    environment:
+      <<: *env
+      MODEL_BACKEND: ${MODEL_BACKEND:-mock}
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-}
+      OLLAMA_URL: ${OLLAMA_URL:-http://host.docker.internal:11434}
+volumes:
+  data: {}

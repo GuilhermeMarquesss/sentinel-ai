@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sentinel AI · Run monitor</title>
+<link rel="stylesheet" href="/assets/style.css"><script defer src="/assets/app.js"></script>
+</head><body>
+<header><div class="bar">
+<svg viewBox="0 0 40 40" width="36" height="36" aria-hidden="true"><path d="M20 3 35 10V21Q34 31 20 38Q6 31 5 21V10Z" fill="#4164ee"/><path d="m11 21 6 6 12-14" stroke="white" stroke-width="4" fill="none"/></svg>
+<strong>Sentinel AI</strong><span class="sub">Run monitor</span><span class="local">Local simulation</span><button id="create">＋ New run</button>
+</div></header>
+<main>
+<aside><div class="split"><h2>Recent runs</h2><button class="ghost" id="refresh">Refresh</button></div>
+<nav id="recent" aria-label="Recent runs"></nav></aside>
+<article>
+<p id="message" role="status"></p>
+<div id="empty"><h1>Inspect a run</h1><p>Start a synthetic request or select a recent run to see its progress.</p></div>
+<section id="detail" hidden>
+<div class="split"><h1 id="title"></h1><span id="status"></span></div>
+<div class="split"><code id="uuid"></code><small id="connection"></small></div>
+<div class="metrics"><div>Processing time<b id="latency"></b></div><div>Input tokens<b id="in"></b></div><div>Output tokens<b id="out"></b></div><div>Sources<b id="count"></b></div></div>
+<div class="columns">
+<section class="panel"><h2>Timeline</h2><ol id="timeline"></ol></section>
+<div class="stack">
+<section class="panel"><h2>Run result</h2><p id="output"></p><div id="tool"></div></section>
+<section class="panel" id="approval"><h2>Approval</h2><div id="history"></div>
+<form id="review" autocomplete="off">
+<label>Reviewer token<input type="password" required minlength="32" autocomplete="off"></label>
+<div class="actions"><button value="approve">Approve simulation</button><button class="outline" value="reject">Reject</button></div>
+</form></section>
+<section class="panel"><h2>Sources</h2><div id="sources"></div></section>
+<section class="panel"><h2>Evaluation results</h2><div id="evaluations"></div></section>
+<button class="outline" id="cancel">Cancel run</button>
+</div></div></section>
+</article></main>
+<dialog id="new"><form id="launch" autocomplete="off">
+<div class="split"><h1>New run</h1><button type="button" class="ghost" id="close">Close</button></div>
+<label>Operation<select id="operation"><option value="">Text response</option><option value="lookup_supplier">Supplier lookup</option><option value="propose_purchase">Purchase proposal</option></select></label>
+<label>Request<textarea id="prompt" rows="3" required maxlength="4000" placeholder="Review synthetic order 42"></textarea></label>
+<label id="supplierLabel" hidden>Supplier<select id="supplier"><option>SUP-001</option><option>SUP-002</option></select></label>
+<label id="amountLabel" hidden>Amount in USD cents<input id="amount" type="number" min="1" max="1000000" value="12500"></label>
+<label id="buyerLabel" hidden>Buyer token<input type="password" id="buyer" autocomplete="off"></label>
+<label class="check"><input type="checkbox" id="retrieve"> Search indexed policies</label>
+<p id="launchError" role="alert"></p><button>Start run</button></form></dialog>
+<dialog id="cancelBox"><form id="stop" autocomplete="off"><h2>Cancel this run?</h2><label>Buyer token<input type="password" required autocomplete="off"></label><p role="alert" id="cancelError"></p><div class="actions"><button>Confirm cancellation</button><button type="button" class="outline" id="back">Back</button></div></form></dialog>
+</body></html>

@@ -1,0 +1,20 @@
+[
+  {
+    "source": "hardware.md",
+    "content": "Laptop purchases above USD 1500 require approval from the IT director.",
+    "category": "procurement",
+    "media_type": "text/markdown"
+  },
+  {
+    "source": "travel.md",
+    "content": "Travel reimbursement requires an itemized hotel receipt within 30 days.",
+    "category": "travel",
+    "media_type": "text/markdown"
+  },
+  {
+    "source": "vendor.md",
+    "content": "New suppliers must submit a tax certificate before onboarding.",
+    "category": "procurement",
+    "media_type": "text/markdown"
+  }
+]
